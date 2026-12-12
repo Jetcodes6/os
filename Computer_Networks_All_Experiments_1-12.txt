@@ -1,0 +1,1053 @@
+COMPUTER NETWORKS PRACTICAL EXAM — COMPLETE NOTES (EXPERIMENTS 1–12)
+Prepared from the experiment explanations in this conversation.
+
+============================================================ EXPERIMENT
+1 — RJ45 AND CAT6 CABLE CRIMPING
+============================================================
+
+AIM To study RJ45 and CAT6 cabling and establish a connection using a
+crimping tool.
+
+OBJECTIVE To understand Ethernet cable wiring standards and learn how to
+prepare and test network cables.
+
+OUTCOME Successfully prepared and tested a CAT6 Ethernet cable using
+RJ45 connectors and a crimping tool.
+
+REQUIREMENTS CAT6 cable, two RJ45 connectors, crimping tool and LAN
+cable tester.
+
+CONCEPT A CAT6 cable contains eight small copper wires arranged in four
+twisted pairs. These wires must be arranged in a specified order and
+inserted into an RJ45 connector. Crimping permanently secures the
+connector to the cable.
+
+WIRING STANDARDS There are two common wiring standards: T568A and T568B.
+
+T568A PIN ORDER: 1. White-Green 2. Green 3. White-Orange 4. Blue 5.
+White-Blue 6. Orange 7. White-Brown 8. Brown
+
+T568B PIN ORDER: 1. White-Orange 2. Orange 3. White-Green 4. Blue 5.
+White-Blue 6. Green 7. White-Brown 8. Brown
+
+Memory trick for T568B: WO – O – WG – B – WB – G – WBr – Br.
+
+T568A is formed by exchanging the orange and green pairs in T568B.
+
+STRAIGHT-THROUGH AND CROSSOVER CABLES - Straight-through: same wiring
+standard at both ends (A-A or B-B). Traditionally used between different
+device types, such as a PC and switch. - Crossover: T568A at one end and
+T568B at the other. Traditionally used between similar device types. -
+Modern devices often support Auto-MDI-X and can automatically adjust.
+
+PROCEDURE 1. Cut the CAT6 cable and strip approximately 1–1.5 inches of
+the outer jacket without damaging the internal wires. 2. Untwist the
+pairs and arrange all eight wires in T568B order. 3. Straighten the
+wires and trim them evenly, leaving approximately half an inch exposed
+from the jacket. 4. Insert the wires into the RJ45 connector. Ensure
+every wire reaches the front of the connector and the cable jacket is
+positioned correctly. 5. Place the connector in the crimping tool and
+squeeze firmly. 6. Repeat at the other end using the same standard for a
+straight-through cable. 7. Insert both ends into the LAN cable tester
+and switch it on.
+
+EXPECTED OUTPUT For a straight-through cable, tester indicators should
+correspond from pin 1 through pin 8 at both ends.
+
+CONCLUSION Thus, CAT6 cabling using RJ45 connectors was successfully
+performed and tested using a LAN cable tester.
+
+VIVA QUESTIONS AND ANSWERS 1. What is RJ45? An eight-position,
+eight-contact connector commonly used in Ethernet networking. 2. What is
+CAT6? Category 6 twisted-pair Ethernet cable. 3. How many wires are
+present? Eight wires forming four twisted pairs. 4. What is crimping?
+Attaching a connector permanently to a cable. 5. Why are wires twisted?
+To reduce electromagnetic interference and crosstalk. 6. What are the
+wiring standards? T568A and T568B. 7. What is a straight-through cable?
+A cable with the same wiring standard at both ends. 8. What is a
+crossover cable? A cable with T568A at one end and T568B at the other.
+9. What is the normal maximum Ethernet copper channel length? 100
+metres. 10. What speed does CAT6 support? 1 Gbps up to 100 m and 10 Gbps
+over shorter distances under suitable conditions. 11. What is UTP?
+Unshielded Twisted Pair. 12. Which OSI layer deals with cables? Physical
+layer, Layer 1.
+
+============================================================ EXPERIMENT
+2 — BASIC LINUX NETWORKING COMMANDS
+============================================================
+
+AIM To study and execute basic networking commands in Linux.
+
+OBJECTIVE To understand network configuration, connectivity and
+troubleshooting using Linux commands.
+
+OUTCOME Successfully executed and understood basic networking commands.
+
+OPEN TERMINAL Use Ctrl + Alt + T in Ubuntu.
+
+OPTIONAL INSTALLATION sudo apt update sudo apt install net-tools
+iputils-ping traceroute dnsutils
+
+COMMANDS AND PURPOSES
+
+1.  PING Command: ping -c 4 google.com
+
+Purpose: Checks whether a destination is reachable by sending ICMP Echo
+Request packets. - -c 4 means send four packets. - The time value
+indicates round-trip time. - Press Ctrl+C to stop an unlimited ping.
+
+Example output: 64 bytes from … time=20 ms 4 packets transmitted, 4
+received, 0% packet loss
+
+2.  TRACEROUTE Command: traceroute google.com
+
+Purpose: Displays intermediate routers (hops) through which packets
+travel. Windows equivalent: tracert google.com.
+
+3.  NSLOOKUP Command: nslookup google.com
+
+Purpose: Uses DNS to find the IP address associated with a domain name.
+
+4.  NETSTAT Command: netstat -tuln
+
+Purpose: Displays listening TCP and UDP ports. - t = TCP - u = UDP - l =
+Listening - n = Numeric addresses Modern alternative: ss -tuln.
+
+5.  ARP Command: arp -a
+
+Purpose: Displays the mapping between IPv4 addresses and MAC addresses
+on the local network. ARP means Address Resolution Protocol.
+
+6.  RARP Command: rarp -a
+
+Purpose: Reverse Address Resolution Protocol obtains an IP address using
+a MAC address. Note: RARP is a legacy protocol and may not be available.
+It has largely been replaced by BOOTP and DHCP.
+
+7.  IP Commands: ip addr show ip route show
+
+Purpose: Displays IP addresses, interfaces and the routing table.
+
+8.  IFCONFIG Command: ifconfig
+
+Purpose: Displays network interface information such as IP address, MAC
+address and subnet mask. Interfaces may be named eth0, enp0s3, etc.
+
+9.  DIG Command: dig google.com
+
+Purpose: Displays detailed DNS information, including the answer
+section, DNS server and query time. DIG means Domain Information Groper.
+
+10. ROUTE Command: route -n
+
+Purpose: Displays the routing table, including destination networks,
+gateways and subnet masks.
+
+VIVA QUESTIONS AND ANSWERS 1. Which protocol does ping use? ICMP. 2.
+What is an IP address? A logical address identifying a network
+interface. 3. What is a MAC address? A hardware-level network interface
+address, typically 48 bits. 4. What is DNS? Domain Name System. 5. What
+is DHCP? Dynamic Host Configuration Protocol. 6. Difference between ARP
+and RARP? ARP maps IP to MAC; RARP maps MAC to IP. 7. Difference between
+ping and traceroute? Ping checks connectivity; traceroute discovers the
+path. 8. What is localhost? The local computer itself. 9. Loopback IPv4
+address? 127.0.0.1. 10. What is a gateway? A device that forwards
+traffic to other networks.
+
+CONCLUSION Basic networking commands were successfully studied and
+executed in Linux.
+
+============================================================ EXPERIMENT
+3 — CISCO PACKET TRACER AND STATIC ROUTING
+============================================================
+
+AIM To build a simple network topology and configure static routing
+using Cisco Packet Tracer.
+
+OBJECTIVE To understand IP addressing, subnetting, masking and static
+routing.
+
+OUTCOME Successfully established communication between devices belonging
+to different networks using static routing.
+
+CONCEPT A switch connects devices within the same local network. A
+router connects different networks. Static routing means manually
+telling a router where to forward packets destined for another network.
+
+TOPOLOGY Use three routers, three switches and six PCs. Connect each
+router to its local switch and two PCs. Connect Router 1 to Router 2 and
+Router 2 to Router 3.
+
+ADDRESSING PLAN
+
+PC1: IP address: 192.168.1.10 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.1.1
+
+PC2: IP address: 192.168.1.11 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.1.1
+
+PC3: IP address: 192.168.2.10 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.2.1
+
+PC4: IP address: 192.168.2.11 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.2.1
+
+PC5: IP address: 192.168.3.10 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.3.1
+
+PC6: IP address: 192.168.3.11 Subnet mask: 255.255.255.0 Default
+gateway: 192.168.3.1
+
+INTER-ROUTER NETWORKS Router 1 to Router 2: 10.0.12.0/30 Router 1
+address: 10.0.12.1 Router 2 address: 10.0.12.2
+
+Router 2 to Router 3: 10.0.23.0/30 Router 2 address: 10.0.23.1 Router 3
+address: 10.0.23.2
+
+PROCEDURE 1. Open Cisco Packet Tracer. 2. Place three 2911 routers,
+three 2960 switches and six PCs. 3. Connect the devices using suitable
+cables. Use the automatic connection tool if needed. 4. Configure each
+PC by selecting Desktop > IP Configuration > Static. 5. Enter the IP
+address, subnet mask and default gateway from the addressing plan. 6.
+Open each router’s CLI. If asked about the initial configuration dialog,
+type no. 7. Configure interfaces and static routes as follows.
+
+ROUTER 1 CONFIGURATION enable configure terminal
+
+interface g0/0 ip address 192.168.1.1 255.255.255.0 no shutdown exit
+
+interface g0/1 ip address 10.0.12.1 255.255.255.252 no shutdown exit
+
+ip route 192.168.2.0 255.255.255.0 10.0.12.2 ip route 192.168.3.0
+255.255.255.0 10.0.12.2
+
+end write memory
+
+ROUTER 2 CONFIGURATION enable configure terminal
+
+interface g0/0 ip address 192.168.2.1 255.255.255.0 no shutdown exit
+
+interface g0/1 ip address 10.0.12.2 255.255.255.252 no shutdown exit
+
+interface g0/2 ip address 10.0.23.1 255.255.255.252 no shutdown exit
+
+ip route 192.168.1.0 255.255.255.0 10.0.12.1 ip route 192.168.3.0
+255.255.255.0 10.0.23.2
+
+end write memory
+
+ROUTER 3 CONFIGURATION enable configure terminal
+
+interface g0/0 ip address 192.168.3.1 255.255.255.0 no shutdown exit
+
+interface g0/1 ip address 10.0.23.2 255.255.255.252 no shutdown exit
+
+ip route 192.168.1.0 255.255.255.0 10.0.23.1 ip route 192.168.2.0
+255.255.255.0 10.0.23.1
+
+end write memory
+
+IMPORTANT The interface names must match the actual router model and the
+ports used in the topology. If a router does not have enough Ethernet
+interfaces, use a suitable model/module or adjust the topology. The
+addressing above uses separate, non-overlapping point-to-point /30
+networks.
+
+VERIFY On PC1: ping 192.168.3.11
+
+On each router: show ip route show ip interface brief
+
+Expected result: Successful ping replies and configured interfaces
+showing up/up.
+
+IMPORTANT COMMANDS enable = enter privileged mode. configure terminal =
+enter configuration mode. interface g0/0 = select an interface. ip
+address = assign IP address and subnet mask. no shutdown = activate
+interface. ip route = add static route. end = return to privileged mode.
+write memory = save configuration.
+
+STATIC ROUTE SYNTAX ip route DESTINATION_NETWORK MASK NEXT_HOP_IP
+
+VIVA QUESTIONS AND ANSWERS 1. What is static routing? Manual
+configuration of network routes. 2. Router works on which OSI layer?
+Network layer, Layer 3. 3. Switch works on which layer? Normally Data
+Link layer, Layer 2. 4. What is subnetting? Dividing a network into
+smaller logical networks. 5. What is a subnet mask? It identifies
+network and host portions of an IP address. 6. How many usable hosts in
+/24? 254. 7. How many usable hosts in /30? 2. 8. What is next hop? The
+next router to which a packet is forwarded. 9. Static versus dynamic
+routing? Manual routes versus automatically learned routes. 10. Why use
+no shutdown? To enable a router interface.
+
+CONCLUSION Static routing was configured and communication between
+different networks was verified.
+
+============================================================ EXPERIMENT
+4 — WIRESHARK
+============================================================
+
+AIM To use Wireshark to understand the operation of TCP/IP layers.
+
+OBJECTIVE To observe packet capture in promiscuous and non-promiscuous
+modes and understand packet filters.
+
+OUTCOME Successfully captured, filtered and analysed network packets.
+
+CONCEPT Wireshark is a packet analyser or packet sniffer. It allows
+users to inspect packets travelling through a network interface.
+
+INSTALLATION sudo apt update sudo apt install wireshark
+
+Launch Wireshark from the application menu or by typing: wireshark
+
+If capture permissions are unavailable, ask the lab administrator or
+teacher to enable capture access.
+
+PROCEDURE 1. Open Wireshark. 2. Select the active Ethernet or Wi-Fi
+interface. 3. Double-click the interface to start packet capture. 4.
+Open a terminal and run: ping -c 4 google.com 5. Return to Wireshark. 6.
+Click the red stop button. 7. Enter different filters in the display
+filter bar. 8. Select a packet and expand its protocol details.
+
+DISPLAY FILTERS tcp udp icmp arp dns http ip.addr == 192.168.1.10
+tcp.port == 80 tcp.flags.syn == 1
+
+MEANING OF FILTERS tcp = displays TCP packets. udp = displays UDP
+packets. icmp = displays ICMP packets. arp = displays ARP packets. dns =
+displays DNS packets. http = displays HTTP packets. ip.addr ==
+192.168.1.10 = packets to or from that IP. tcp.port == 80 = TCP traffic
+using port 80. tcp.flags.syn == 1 = packets with the SYN flag set.
+
+TCP/IP LAYERS VISIBLE IN WIRESHARK Application layer: HTTP, DNS, FTP.
+Transport layer: TCP, UDP and port numbers. Internet layer: IP source
+and destination addresses. Network access layer: Ethernet and MAC
+addresses.
+
+TCP THREE-WAY HANDSHAKE 1. Client sends SYN. 2. Server responds with
+SYN-ACK. 3. Client sends ACK. The connection is established.
+
+PROMISCUOUS AND NON-PROMISCUOUS MODE Promiscuous mode: The interface
+accepts all frames visible to it, not only frames addressed to it.
+Non-promiscuous mode: The interface accepts traffic normally intended
+for it.
+
+CAPTURE FILTER VS DISPLAY FILTER Capture filter controls which packets
+are captured. Display filter controls which captured packets are shown.
+
+EXPECTED OUTPUT Captured packets appear in the packet list with source,
+destination, protocol, length and information fields.
+
+VIVA QUESTIONS AND ANSWERS 1. What is Wireshark? A network packet
+capture and analysis tool. 2. What is packet sniffing? Capturing and
+inspecting network traffic. 3. What is promiscuous mode? Accepting all
+frames visible to the interface. 4. What is non-promiscuous mode?
+Accepting traffic normally intended for the interface. 5. Can Wireshark
+automatically decrypt HTTPS? No. 6. What is a display filter? A filter
+controlling which captured packets are displayed. 7. What is a capture
+filter? A filter controlling which packets are captured. 8. What is the
+TCP handshake? SYN, SYN-ACK and ACK.
+
+CONCLUSION Network packets were captured and analysed using Wireshark.
+
+============================================================ EXPERIMENT
+5 — NS2 WIRED NETWORK TOPOLOGY
+============================================================
+
+AIM To install Network Simulator 2 and create a simple wired network
+topology.
+
+OBJECTIVE To understand wired network topology and packet transmission
+using NS2.
+
+OUTCOME Successfully simulated network communication between nodes using
+UDP and CBR traffic.
+
+CONCEPT NS2 (Network Simulator 2) is a discrete-event network simulator.
+It creates virtual networks without requiring physical routers, switches
+or cables. - NS2 performs the simulation. - NAM (Network Animator)
+displays the simulation graphically. - Tcl (Tool Command Language) is
+used to write simulation scripts.
+
+INSTALLATION sudo apt update sudo apt install ns2 nam
+
+CREATE FILE gedit exp5.tcl Alternatively: nano exp5.tcl
+
+COMPLETE TCL PROGRAM set ns [new Simulator]
+
+nscolor1Bluens color 2 Red
+
+set nf [open out.nam w] $ns namtrace-all $nf
+
+proc finish {} { global ns nf $ns flush-trace close $nf exec nam out.nam
+& exit 0 }
+
+set n0 [nsnode]setn1[ns node] set n2 [nsnode]setn3[ns node]
+
+$ns duplex-link $n0 n21Mb10msDropTailns duplex-link $n1
+n21Mb10msDropTailns duplex-link $n3 $n2 1Mb 10ms SFQ
+
+$ns duplex-link-op $n0 n2orientright − downns duplex-link-op $n1
+n2orientright − upns duplex-link-op $n2 n3orientrightns duplex-link-op
+$n2 $n3 queuePos 0.5
+
+set udp0 [new Agent/UDP] udp0setclass₁ns attach-agent $n0 $udp0
+
+set cbr0 [new Application/Traffic/CBR] cbr0setpacketSize₅₀₀cbr0 set
+interval_ 0.005 $cbr0 attach-agent $udp0
+
+set udp1 [new Agent/UDP] udp1setclass₂ns attach-agent $n1 $udp1
+
+set cbr1 [new Application/Traffic/CBR] cbr1setpacketSize₅₀₀cbr1 set
+interval_ 0.005 $cbr1 attach-agent $udp1
+
+set null0 [new Agent/Null] $ns attach-agent $n3 $null0
+
+$ns connect $udp0 null0ns connect $udp1 $null0
+
+$ns at 0.5 "$cbr0 start” $ns at 1.0 "$cbr1 start” $ns at 4.0 "$cbr1
+stop” $ns at 4.5 "$cbr0 stop”
+
+$ns at 5.0 "finish"$ns run
+
+SAVE AND EXECUTE Save the file as exp5.tcl. Run: ns exp5.tcl
+
+NAM should open. Press its play button to observe packets moving between
+the nodes.
+
+CODE STRUCTURE — REMEMBER THESE BLOCKS 1. Create simulator. 2. Create
+NAM trace file. 3. Define finish procedure. 4. Create nodes. 5. Create
+links. 6. Create and attach agents. 7. Connect agents and schedule
+events. 8. Run simulation.
+
+IMPORTANT LINES new Simulator = creates simulation object. open out.nam
+w = opens NAM file in write mode. namtrace-all = records animation
+events.
+nsnode = createsanetworknode.duplex − link = createsabidirectionallink.1Mb = linkbandwidth.10ms = propagationdelay.DropTail = dropsincomingpacketswhenqueueisfull.SFQ = StochasticFairQueueing.Agent/UDP = UDPtransportagent.Traffic/CBR = ConstantBitRatetraffic.Agent/Null = receivingsinkforUDPtraffic.ns
+at = schedules an event. $ns run = starts simulation.
+
+VIVA QUESTIONS AND ANSWERS 1. What is NS2? A discrete-event network
+simulator. 2. What is NAM? Network Animator. 3. What is Tcl? Tool
+Command Language. 4. What is CBR? Constant Bit Rate. 5. Why use UDP? It
+provides connectionless transmission with low overhead. 6. What is a
+duplex link? A link supporting communication in both directions. 7. What
+is packet size? The size of a packet in bytes. 8. What is bandwidth? The
+data-carrying capacity of a link. 9. Why use finish procedure? To flush
+and close trace files and launch NAM. 10. What is a Null agent? A
+receiving sink for UDP traffic.
+
+CONCLUSION A wired network topology was created and simulated using NS2
+and NAM.
+
+============================================================ EXPERIMENT
+6 — SLIDING WINDOW PROTOCOL USING NS2
+============================================================
+
+AIM To simulate and understand the sliding window protocol using NS2.
+
+OBJECTIVE To understand flow control, acknowledgements and reliable data
+transmission.
+
+OUTCOME Successfully demonstrated window-based transmission using TCP
+agents.
+
+CONCEPT In Stop-and-Wait, the sender sends one packet and waits for its
+acknowledgement before sending the next packet. In Sliding Window, the
+sender can transmit multiple packets before waiting for
+acknowledgements, improving efficiency.
+
+PROTOCOLS Stop-and-Wait: - Sends one frame at a time. - Waits for
+acknowledgement. - Lower efficiency.
+
+Go-Back-N: - Sends multiple frames. - Retransmits the missing frame and
+subsequent outstanding frames after timeout.
+
+Selective Repeat: - Sends multiple frames. - Retransmits only missing or
+damaged frames. - Generally more efficient but more complex.
+
+NOTE ABOUT TCP The teacher’s document labels its TCP simulation as
+Go-Back-N. Ordinary TCP is not an exact implementation of textbook
+Go-Back-N; it demonstrates sliding-window behaviour.
+
+CREATE FILE gedit exp6.tcl Alternatively: nano exp6.tcl
+
+PROGRAM set ns [new Simulator]
+
+set nf [open out.nam w] $ns namtrace-all $nf
+
+proc finish {} { global ns nf $ns flush-trace close $nf exec nam out.nam
+& exit 0 }
+
+set node1 [nsnode]setnode2[ns node]
+
+$ns duplex-link $node1 $node2 1Mb 10ms DropTail
+
+set window_size 4 set num_packets 10 set packet_size 500
+
+set tcp [new Agent/TCP] $tcp set window_ window_(s)izetcp set
+packetSize_ packet_(s)izens attach-agent $node1 $tcp
+
+set sink [new Agent/TCPSink] $ns attach-agent $node2 $sink
+
+$ns connect $tcp $sink
+
+set ftp [new Application/FTP] $ftp attach-agent $tcp
+
+$ns at 0.5 "$ftp produce $num_packets"$ns at 10.0 “finish”
+
+$ns run
+
+SAVE AND EXECUTE Save as exp6.tcl. Run: ns exp6.tcl
+
+IMPORTANT The program uses a window size of 4, a configured packet size
+of 500 bytes and a finite production command for 10 packets. Exact
+application support can vary by NS2 build; if the FTP produce command is
+unavailable, use the lab’s supplied working script or a supported finite
+CBR/TCP application configuration.
+
+DIFFERENCE BETWEEN EXPERIMENT 5 AND 6 Experiment 5: - Four nodes. -
+UDP. - CBR application. - Null agent. - UDP does not provide
+transport-layer acknowledgements.
+
+Experiment 6: - Two nodes. - TCP. - FTP application. - TCP Sink. - TCP
+provides acknowledgements and reliable ordered delivery.
+
+VIVA QUESTIONS AND ANSWERS 1. What is flow control? Controlling
+transmission so the receiver is not overwhelmed. 2. What is an ACK?
+Acknowledgement of received data. 3. What is window size? Amount of data
+allowed to remain unacknowledged. 4. What is Go-Back-N? A sliding-window
+protocol that retransmits from the missing frame onward. 5. What is
+Selective Repeat? Retransmission of only missing or damaged frames. 6.
+Why use TCP? Reliable, ordered delivery. 7. What is timeout? Waiting
+period after which retransmission may occur. 8. What is the window size
+in this experiment? Four packets as configured.
+
+CONCLUSION Sliding-window behaviour was simulated using NS2 and TCP
+agents.
+
+============================================================ EXPERIMENT
+7 — NETWORK DISCOVERY USING NMAP
+============================================================
+
+AIM To perform network discovery using network discovery tools such as
+Nmap.
+
+OBJECTIVE To identify active devices, ports and network services.
+
+OUTCOME Successfully performed network discovery and identified network
+resources.
+
+CONCEPT Nmap stands for Network Mapper. It discovers devices and
+services available on a network.
+
+Only scan your own machine or a network explicitly assigned by the
+practical examiner.
+
+INSTALLATION sudo apt update sudo apt install nmap
+
+Check installation: nmap –version
+
+IDENTIFY IP ADDRESS ip addr show
+
+COMMANDS 1. Discover active hosts: nmap -sn 192.168.1.0/24
+
+2.  Basic scan of own machine: nmap 127.0.0.1
+
+3.  Scan all TCP ports on own machine: nmap -p 1-65535 127.0.0.1
+
+4.  Detect service versions: nmap -sV 127.0.0.1
+
+5.  Attempt OS detection: sudo nmap -O 127.0.0.1
+
+6.  Save results in XML: nmap -oX result.xml 127.0.0.1
+
+EXAMPLE OUTPUT PORT STATE SERVICE 22/tcp open ssh 80/tcp closed http
+
+Actual output depends on the services running.
+
+MRTG MRTG means Multi Router Traffic Grapher. It monitors network
+traffic using SNMP and generates graphs.
+
+Installation: sudo apt install mrtg
+
+In an authorised lab with a configured SNMP device: cfgmaker
+public@192.168.1.1 > mrtg.cfg mkdir -p mrtg
+
+Configure WorkDir in mrtg.cfg to an existing writable output directory,
+then run: env LANG=C mrtg mrtg.cfg indexmaker mrtg.cfg > mrtg/index.html
+
+The SNMP address and community string must match the assigned lab
+device.
+
+VIVA QUESTIONS AND ANSWERS 1. What is network discovery? Identifying
+devices and services on a network. 2. Full form of Nmap? Network Mapper.
+3. What is a port? A logical endpoint for network communication. 4. What
+is an open port? A port accepting connections or traffic for a service.
+5. What is a closed port? A reachable port without a listening service.
+6. What is a filtered port? A port whose state cannot be determined
+because traffic is filtered. 7. What is MRTG? Multi Router Traffic
+Grapher. 8. What is SNMP? Simple Network Management Protocol. 9.
+Difference between Nmap and Wireshark? Nmap discovers network resources;
+Wireshark captures packets.
+
+CONCLUSION Network discovery was performed using Nmap and network
+monitoring concepts were studied.
+
+============================================================ EXPERIMENT
+8 — TCP AND UDP SOCKET PROGRAMMING IN JAVA
+============================================================
+
+AIM To implement transport-layer communication using TCP and UDP socket
+programming.
+
+OBJECTIVE To understand client-server communication using Java sockets.
+
+OUTCOME Successfully established communication between a client and
+server using TCP and UDP.
+
+CONCEPT A socket is an endpoint through which two applications
+communicate over a network. The server waits for communication. The
+client initiates communication.
+
+TCP VS UDP TCP: - Connection-oriented. - Reliable delivery. - Ordered
+data. - Byte stream. - Used by FTP, HTTP and SSH.
+
+UDP: - Connectionless. - No delivery guarantee. - No ordering
+guarantee. - Individual datagrams. - Used by DNS, streaming and gaming.
+
+INSTALLATION sudo apt update sudo apt install default-jdk
+
+Check: java -version javac -version
+
+PART A — TCP SOCKET PROGRAMMING
+
+FILE 1: TCPServer.java
+
+import java.net.; import java.io.;
+
+public class TCPServer { public static void main(String[] args) throws
+Exception {
+
+        ServerSocket ss = new ServerSocket(5000);
+        Socket s = ss.accept();
+
+        DataInputStream in =
+            new DataInputStream(s.getInputStream());
+
+        DataOutputStream out =
+            new DataOutputStream(s.getOutputStream());
+
+        System.out.println(in.readUTF());
+
+        out.writeUTF("Hello Client");
+
+        s.close();
+        ss.close();
+    }
+
+}
+
+FILE 2: TCPClient.java
+
+import java.net.; import java.io.;
+
+public class TCPClient { public static void main(String[] args) throws
+Exception {
+
+        Socket s = new Socket("localhost", 5000);
+
+        DataInputStream in =
+            new DataInputStream(s.getInputStream());
+
+        DataOutputStream out =
+            new DataOutputStream(s.getOutputStream());
+
+        out.writeUTF("Hello Server");
+
+        System.out.println(in.readUTF());
+
+        s.close();
+    }
+
+}
+
+TCP EXECUTION Save both files in the same folder.
+
+Terminal 1: javac TCPServer.java TCPClient.java java TCPServer
+
+The server waits. This is normal.
+
+Terminal 2: java TCPClient
+
+Expected output: Server terminal: Hello Server Client terminal: Hello
+Client
+
+Always run the server before the client.
+
+PART B — UDP SOCKET PROGRAMMING
+
+FILE 1: UDPServer.java
+
+import java.net.*;
+
+public class UDPServer { public static void main(String[] args) throws
+Exception {
+
+        DatagramSocket ds =
+            new DatagramSocket(5000);
+
+        byte[] buffer = new byte[1024];
+
+        DatagramPacket p =
+            new DatagramPacket(buffer, buffer.length);
+
+        ds.receive(p);
+
+        String msg = new String(
+            p.getData(), 0, p.getLength());
+
+        System.out.println(msg);
+
+        byte[] reply = "Hello Client".getBytes();
+
+        DatagramPacket response =
+            new DatagramPacket(reply, reply.length,
+                p.getAddress(), p.getPort());
+
+        ds.send(response);
+        ds.close();
+    }
+
+}
+
+FILE 2: UDPClient.java
+
+import java.net.*;
+
+public class UDPClient { public static void main(String[] args) throws
+Exception {
+
+        DatagramSocket ds = new DatagramSocket();
+
+        byte[] data = "Hello Server".getBytes();
+
+        InetAddress ip =
+            InetAddress.getByName("localhost");
+
+        DatagramPacket p =
+            new DatagramPacket(data, data.length,
+                ip, 5000);
+
+        ds.send(p);
+
+        byte[] buffer = new byte[1024];
+
+        DatagramPacket response =
+            new DatagramPacket(buffer, buffer.length);
+
+        ds.receive(response);
+
+        System.out.println(new String(
+            response.getData(), 0, response.getLength()));
+
+        ds.close();
+    }
+
+}
+
+UDP EXECUTION Save both files in the same folder.
+
+Terminal 1: javac UDPServer.java UDPClient.java java UDPServer
+
+Terminal 2: java UDPClient
+
+Expected output: Server terminal: Hello Server Client terminal: Hello
+Client
+
+IMPORTANT JAVA FUNCTIONS ServerSocket() = creates TCP server. accept() =
+waits for TCP connection. Socket() = creates TCP communication socket.
+getInputStream() = receives data. getOutputStream() = sends data.
+readUTF() = reads a string. writeUTF() = sends a string.
+DatagramSocket() = creates UDP socket. DatagramPacket() = creates UDP
+packet. send() = sends datagram. receive() = receives datagram. close()
+= releases socket.
+
+COMMON ERRORS - Connection refused: Run server first and check port. -
+Address already in use: Close earlier server or use a different port in
+both files. - Could not find main class: Check filename, class name and
+working directory. - Server appears stuck: It is probably waiting for a
+client. - javac not found: JDK is not installed.
+
+VIVA QUESTIONS AND ANSWERS 1. What is a socket? An endpoint for network
+communication. 2. What is a server? A program that provides services to
+clients. 3. What is a client? A program requesting services. 4. Which
+Java classes are used for TCP? Socket and ServerSocket. 5. Which Java
+classes are used for UDP? DatagramSocket and DatagramPacket. 6. Why use
+localhost? Both programs run on the same machine. 7. What is the port
+number used here? 5000. 8. Why does UDP not use accept()? UDP is
+connectionless. 9. Which is more reliable? TCP. 10. Which has lower
+protocol overhead? UDP.
+
+CONCLUSION Client-server communication was implemented using TCP and UDP
+socket programming in Java.
+
+============================================================ EXPERIMENT
+9 — FTP ============================================================
+
+AIM To install FTP and perform file transfer operations.
+
+OBJECTIVE To understand FTP configuration and file transfer between a
+client and server.
+
+OUTCOME Successfully configured vsftpd and performed FTP operations.
+
+CONCEPT FTP stands for File Transfer Protocol. It transfers files
+between a client and server. FTP uses TCP and separate control and data
+connections.
+
+INSTALLATION sudo apt update sudo apt install vsftpd ftp
+
+CONFIGURE FTP SERVER sudo nano /etc/vsftpd.conf
+
+Find and set: anonymous_enable=NO local_enable=YES write_enable=YES
+
+Meaning: anonymous_enable=NO = anonymous users cannot log in.
+local_enable=YES = local Linux users can log in. write_enable=YES =
+write operations are enabled.
+
+Save in nano using Ctrl+O, Enter, Ctrl+X.
+
+RESTART SERVICE sudo systemctl restart vsftpd sudo systemctl status
+vsftpd
+
+CREATE SAMPLE FILE echo “Hello FTP” > hello.txt
+
+CONNECT ftp localhost
+
+Alternatively, connect to an assigned lab server: ftp 192.168.1.10
+
+Enter the authorised username and password.
+
+FTP OPERATIONS pwd ls mkdir testfolder cd testfolder put hello.txt ls
+get hello.txt delete hello.txt cd .. rmdir testfolder bye
+
+COMMAND MEANINGS open = connect to server. disconnect = disconnect. put
+hello.txt = upload file. get hello.txt = download file. ls = list remote
+files. pwd = show current remote directory. mkdir = create directory.
+rmdir = remove directory. delete = delete remote file. bye = exit FTP.
+
+VIVA QUESTIONS AND ANSWERS 1. Full form of FTP? File Transfer Protocol.
+2. FTP control port? TCP 21. 3. Traditional active FTP data port? TCP
+20. 4. Transport protocol? TCP. 5. Difference between get and put?
+Download and upload. 6. Full form of vsftpd? Very Secure FTP Daemon. 7.
+Is ordinary FTP encrypted? No. 8. What is SFTP? SSH File Transfer
+Protocol. 9. What is binary mode? Transfers files byte for byte. 10.
+What is ASCII mode? A transfer mode intended for text files.
+
+CONCLUSION FTP server configuration and file transfer operations were
+performed successfully.
+
+============================================================ EXPERIMENT
+10 — TELNET ============================================================
+
+AIM To install Telnet and perform remote login operations using a Telnet
+server.
+
+OBJECTIVE To understand remote terminal communication using Telnet.
+
+OUTCOME Successfully established remote login and performed Telnet
+operations.
+
+CONCEPT Telnet allows a user to access the command-line interface of
+another computer over a network. Unlike FTP, which primarily transfers
+files, Telnet provides interactive terminal access.
+
+INSTALLATION sudo apt-get install telnetd
+
+Install the client if needed: sudo apt-get install telnet
+
+Note: Telnet server package availability depends on the Linux
+distribution and version. Use the lab’s provided Telnet server if the
+legacy package is unavailable.
+
+GET SERVER IP ADDRESS On the server: ip addr show
+
+CONNECT FROM CLIENT telnet localhost
+
+Or connect to the assigned server IP: telnet 192.168.1.10
+
+Enter the authorised username and password.
+
+REMOTE OPERATIONS whoami hostname pwd ls mkdir telnet_test cd
+telnet_test exit
+
+These commands are executed on the remote system.
+
+To manually exit the Telnet client, press Ctrl+] and type: quit
+
+VIVA QUESTIONS AND ANSWERS 1. What is Telnet? A remote terminal
+communication protocol. 2. Default port? TCP 23. 3. Which transport
+protocol? TCP. 4. Is Telnet secure? No, communication is normally
+unencrypted. 5. Secure alternative? SSH. 6. SSH port? TCP 22. 7.
+Difference between FTP and Telnet? File transfer versus remote terminal
+access. 8. What is remote login? Accessing another computer over a
+network. 9. What is AYT? Are You There, a Telnet control function. 10.
+What is EC? Erase Character. 11. What is EL? Erase Line.
+
+CONCLUSION Remote login and terminal operations were performed using
+Telnet.
+
+============================================================ EXPERIMENT
+11 — SERVER INFRASTRUCTURE VISIT
+============================================================
+
+NOTE The official syllabus mentions a server room visit at KJSIT. These
+are general study notes because a separate teacher-provided experiment
+document was not available.
+
+AIM To study real-time network configuration and server infrastructure.
+
+OBJECTIVE To understand the functioning of servers, switches, routers
+and supporting network equipment.
+
+OUTCOME Understood the practical implementation of institutional network
+infrastructure.
+
+IMPORTANT COMPONENTS 1. Server rack: Organises servers and networking
+equipment. 2. Network switch: Connects devices within a network. 3.
+Router: Connects different networks and forwards packets. 4. Patch
+panel: Organises structured network cabling. 5. UPS: Provides backup
+power during interruptions. 6. Firewall: Controls network traffic
+according to security rules. 7. Cooling system: Maintains suitable
+operating temperature for equipment. 8. Backup infrastructure: Helps
+recover data and services.
+
+POSSIBLE VIVA QUESTIONS 1. What is a server? A computer or system that
+provides services or resources to clients. 2. What is a server rack? A
+frame used to mount and organise IT equipment. 3. What is a switch? A
+device that forwards frames within a local network. 4. What is a router?
+A device that forwards packets between networks. 5. What is a firewall?
+A security system that filters network traffic. 6. What is UPS?
+Uninterruptible Power Supply. 7. Why is cooling required? To prevent
+overheating and maintain reliable operation. 8. What is a patch panel? A
+central point for organising network cable connections.
+
+CONCLUSION Server infrastructure and the role of networking equipment
+were studied.
+
+============================================================ EXPERIMENT
+12 — NETWORK SECURITY USING LINUX FILE PERMISSIONS
+============================================================
+
+NOTE These are supplementary notes based on the official experiment
+title because an individual teacher-provided instruction document was
+not available.
+
+AIM To study and implement network security using Linux file
+permissions.
+
+OBJECTIVE To understand read, write and execute permissions for
+different users.
+
+OUTCOME Successfully modified and verified file access permissions.
+
+CONCEPT Linux file permissions control who can read, write or execute a
+file. Permissions are assigned to: - Owner (user) - Group - Others
+
+PERMISSION SYMBOLS AND VALUES Read (r) = 4 Write (w) = 2 Execute (x) = 1
+
+PERMISSION VALUES 0 = — 1 = –x 2 = -w- 3 = -wx 4 = r– 5 = r-x 6 = rw- 7
+= rwx
+
+EXAMPLE -rwxr-xr–
+
+The first character indicates file type. The next three characters are
+owner permissions, the next three are group permissions and the final
+three are others’ permissions.
+
+PRACTICAL COMMANDS Create a file: touch sample.txt
+
+View permissions: ls -l sample.txt
+
+Set permissions to 755: chmod 755 sample.txt
+
+View again: ls -l sample.txt
+
+Set permissions to 644: chmod 644 sample.txt
+
+Modify individual permissions: chmod u+x sample.txt chmod g-w sample.txt
+chmod o-r sample.txt
+
+MEANING chmod = change file permissions. u = user/owner. g = group. o =
+others. a = all. + = add permission. - = remove permission. r = read. w
+= write. x = execute.
+
+COMMON PERMISSION EXAMPLES 755 = Owner has all permissions; group and
+others can read and execute. 644 = Owner can read and write; group and
+others can only read. 777 = Everyone has all permissions; generally
+unsafe. 600 = Only owner can read and write.
+
+VIVA QUESTIONS AND ANSWERS 1. What is chmod? A Linux command used to
+change file permissions. 2. What does read permission mean? Permission
+to view file contents. 3. What does write permission mean? Permission to
+modify file contents. 4. What does execute permission mean? Permission
+to execute a file or access a directory. 5. What does 755 mean? Owner
+rwx, group r-x, others r-x. 6. What does 644 mean? Owner rw-, group r–,
+others r–. 7. What does 777 mean? All permissions for owner, group and
+others. 8. Which command displays permissions? ls -l. 9. What is the
+owner? The user who owns the file. 10. Why are permissions important?
+They restrict unauthorised access and modification.
+
+CONCLUSION Linux file permissions were studied and modified to
+understand access control and basic security.
+
+============================================================ FINAL
+REVISION — IMPORTANT PORT NUMBERS
+============================================================
+
+FTP data (active mode): 20 FTP control: 21 SSH: 22 Telnet: 23 SMTP: 25
+DNS: 53 DHCP server: 67 DHCP client: 68 HTTP: 80 SNMP: 161 HTTPS: 443
+
+============================================================ FINAL
+REVISION — OSI MODEL
+============================================================
+
+Layer 7 — Application: HTTP, FTP, DNS, Telnet. Layer 6 — Presentation:
+Encryption, compression, translation. Layer 5 — Session: Session
+establishment and management. Layer 4 — Transport: TCP, UDP and port
+numbers. Layer 3 — Network: IP, routers and routing. Layer 2 — Data
+Link: MAC addresses, switches and frames. Layer 1 — Physical: Cables,
+connectors and bits.
+
+Mnemonic: All People Seem To Need Data Processing.
+
+============================================================ UBUNTU
+INSTALLATION COMMANDS — QUICK REFERENCE
+============================================================
+
+sudo apt update
+
+sudo apt install net-tools sudo apt install iputils-ping sudo apt
+install traceroute sudo apt install dnsutils
+
+sudo apt install wireshark
+
+sudo apt install ns2 nam
+
+sudo apt install nmap
+
+sudo apt install default-jdk
+
+sudo apt install vsftpd ftp
+
+sudo apt install telnet telnetd
+
+NOTES - Do not install everything unnecessarily during the practical.
+Check whether the required software is already available. - Cisco Packet
+Tracer requires its own installer if it is not already installed. - Some
+legacy packages, particularly RARP and Telnet server packages, may not
+be available on newer Ubuntu versions. - Use only authorised lab
+machines, accounts and networks. - The Cisco interface names must match
+the actual router model and topology. - The NS2 FTP produce command can
+vary by NS2 build; use the lab’s working script if that command is
+unsupported. - For FTP and Telnet, use the lab’s provided server and
+credentials.
