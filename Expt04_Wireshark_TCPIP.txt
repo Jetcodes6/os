@@ -1,0 +1,50 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 4: WIRESHARK / TCP-IP LAYERS
+Ubuntu Terminal commands + Wireshark GUI steps.
+
+INSTALL / PERMISSIONS
+    sudo apt update
+    sudo apt install -y wireshark tcpdump
+During installation, choose Yes if asked whether non-superusers may capture packets.
+    sudo usermod -aG wireshark $USER
+Log out and log back in (or run `newgrp wireshark` for this terminal).
+    groups
+    ip addr show
+Find your active interface name (e.g. ens33, enp0s3, wlp2s0).
+
+START WIRESHARK
+    wireshark &
+In Wireshark: select the active interface > Capture > Options.
+First capture: untick Promiscuous mode, Start.
+Generate traffic in another terminal:
+    ping -c 4 8.8.8.8
+    nslookup example.com
+    curl -s http://example.com > /dev/null
+Stop capture (Ctrl+E), save as expt4_nonpromisc.pcapng.
+Repeat with Promiscuous mode ticked and save as expt4_promisc.pcapng.
+
+DISPLAY FILTERS (enter in Wireshark filter bar)
+    icmp
+    dns
+    http
+    tcp
+    udp
+    arp
+    ip.addr == 8.8.8.8
+    ip.src == <YOUR_IP>
+    tcp.port == 80
+    tcp.flags.syn == 1
+    icmp && ip.addr == 8.8.8.8
+
+OPTIONAL TCPDUMP
+Replace ens33 with your active interface:
+    sudo tcpdump -i ens33 -c 10 -n
+    sudo tcpdump -i ens33 -n icmp
+    sudo tcpdump -i ens33 -w capture.pcap -c 20
+    sudo tcpdump -r capture.pcap
+
+OBSERVE
+- Expand Ethernet, IPv4, TCP/UDP/ICMP and application layers in packet details.
+- For TCP handshake, use filter `tcp.port == 80`; identify SYN, SYN-ACK, ACK.
+- Use Follow > TCP Stream and Statistics > Protocol Hierarchy.
+- Promiscuous mode on a switched network/VM may show nearly the same packets.
+Capture only traffic on networks you are authorized to monitor.

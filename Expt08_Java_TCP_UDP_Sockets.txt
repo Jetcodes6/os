@@ -1,0 +1,146 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 8: TCP AND UDP SOCKET PROGRAMMING
+Ubuntu + Java. Run server and client in separate terminal windows.
+
+1) INSTALL JAVA / FOLDER
+    javac -version
+    java -version
+If javac is missing:
+    sudo apt update
+    sudo apt install -y default-jdk
+Create folder:
+    mkdir -p ~/cn_lab/expt8
+    cd ~/cn_lab/expt8
+
+2) CREATE FOUR JAVA FILES
+Create each file with nano, paste the matching code, save Ctrl+O, Enter; exit Ctrl+X.
+
+----- TCPServer.java -----
+import java.io.*;
+import java.net.*;
+
+public class TCPServer {
+    public static void main(String[] args) throws IOException {
+        int port = 5000;
+        ServerSocket server = new ServerSocket(port);
+        System.out.println("TCP Server started. Waiting for client on port " + port + " ...");
+        Socket client = server.accept();
+        System.out.println("Client connected: " + client.getInetAddress());
+        BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+        PrintWriter out = new PrintWriter(client.getOutputStream(), true);
+        String line = in.readLine();
+        System.out.println("Received from client: " + line);
+        out.println("Hello Client, I received: " + line);
+        client.close();
+        server.close();
+        System.out.println("Connection closed.");
+    }
+}
+----- END TCPServer.java -----
+
+----- TCPClient.java -----
+import java.io.*;
+import java.net.*;
+
+public class TCPClient {
+    public static void main(String[] args) throws IOException {
+        String host = (args.length > 0) ? args[0] : "localhost";
+        int port = 5000;
+        Socket socket = new Socket(host, port);
+        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+        PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+        BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
+        System.out.println("Connected to server " + host + ":" + port);
+        System.out.print("Enter message: ");
+        String msg = keyboard.readLine();
+        out.println(msg);
+        System.out.println("Server says: " + in.readLine());
+        socket.close();
+    }
+}
+----- END TCPClient.java -----
+
+----- UDPServer.java -----
+import java.net.*;
+
+public class UDPServer {
+    public static void main(String[] args) throws Exception {
+        int port = 6000;
+        DatagramSocket socket = new DatagramSocket(port);
+        System.out.println("UDP Server started on port " + port + ". Waiting for datagram ...");
+        byte[] buf = new byte[1024];
+        DatagramPacket request = new DatagramPacket(buf, buf.length);
+        socket.receive(request);
+        String msg = new String(request.getData(), 0, request.getLength());
+        System.out.println("Received from client: " + msg);
+        byte[] reply = ("Hello Client, I received: " + msg).getBytes();
+        DatagramPacket response = new DatagramPacket(reply, reply.length,
+                request.getAddress(), request.getPort());
+        socket.send(response);
+        socket.close();
+        System.out.println("Server socket closed.");
+    }
+}
+----- END UDPServer.java -----
+
+----- UDPClient.java -----
+import java.io.*;
+import java.net.*;
+
+public class UDPClient {
+    public static void main(String[] args) throws Exception {
+        String host = (args.length > 0) ? args[0] : "localhost";
+        int port = 6000;
+        DatagramSocket socket = new DatagramSocket();
+        InetAddress address = InetAddress.getByName(host);
+        BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
+        System.out.print("Enter message: ");
+        String msg = keyboard.readLine();
+        byte[] data = msg.getBytes();
+        DatagramPacket packet = new DatagramPacket(data, data.length, address, port);
+        socket.send(packet);
+        byte[] buf = new byte[1024];
+        DatagramPacket response = new DatagramPacket(buf, buf.length);
+        socket.setSoTimeout(5000);
+        socket.receive(response);
+        System.out.println("Server says: " +
+                new String(response.getData(), 0, response.getLength()));
+        socket.close();
+    }
+}
+----- END UDPClient.java -----
+
+3) COMPILE ALL FOUR
+    cd ~/cn_lab/expt8
+    javac TCPServer.java TCPClient.java UDPServer.java UDPClient.java
+    ls *.class
+
+4) RUN TCP (two terminals)
+Terminal 1:
+    cd ~/cn_lab/expt8
+    java TCPServer
+Terminal 2:
+    cd ~/cn_lab/expt8
+    java TCPClient
+Type a message when prompted. Server handles one client and then exits.
+
+5) RUN UDP (two terminals)
+Terminal 1:
+    cd ~/cn_lab/expt8
+    java UDPServer
+Terminal 2:
+    cd ~/cn_lab/expt8
+    java UDPClient
+Type a message when prompted.
+
+6) TWO COMPUTERS (optional)
+On server, find IP:
+    ip -4 addr show
+Allow ports if UFW is enabled:
+    sudo ufw allow 5000/tcp
+    sudo ufw allow 6000/udp
+On client, use server IP instead of localhost:
+    java TCPClient <SERVER_IP>
+    java UDPClient <SERVER_IP>
+Check server is listening:
+    ss -tln | grep 5000
+    ss -uln | grep 6000

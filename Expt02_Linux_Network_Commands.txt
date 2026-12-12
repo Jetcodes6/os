@@ -1,0 +1,55 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 2: BASIC LINUX NETWORK COMMANDS
+Run in Ubuntu Terminal. Internet is required for package installation and public-host tests.
+
+1) INSTALL TOOLS
+    sudo apt update
+    sudo apt install -y net-tools traceroute dnsutils iputils-ping
+    which ping traceroute nslookup netstat arp ip ifconfig dig route
+
+2) FIND YOUR INTERFACE / IP
+    ip addr show
+    ip route show
+    Replace interface names (e.g. ens33) and gateway IPs with values from your output.
+
+3) CONNECTIVITY
+    ping -c 4 8.8.8.8
+    ping -c 4 google.com
+
+4) ROUTE TRACE
+    traceroute google.com
+    traceroute -n google.com
+
+5) DNS
+    nslookup google.com
+    dig google.com
+    dig +short google.com
+
+6) PORTS / CONNECTIONS
+    netstat -tuln
+    ss -tuln
+
+7) ARP / NEIGHBOURS
+    arp -a
+    ip neigh show
+    sudo arp -d <GATEWAY_IP>
+    rarp -a
+
+8) INTERFACE COMMANDS
+    ifconfig
+    sudo ip link set <INTERFACE> up
+    sudo ifconfig <INTERFACE> up
+
+9) ROUTING TABLE
+    route -n
+    sudo route add default gw <GATEWAY_IP>
+    (Run the last command only if a default route is missing.)
+
+QUICK MEANING
+- ping: tests reachability; -c 4 sends four packets.
+- traceroute: displays router hops.
+- nslookup / dig: DNS name lookup.
+- ss / netstat: listening ports.
+- arp / ip neigh: IP-to-MAC neighbour table.
+- ip addr / ifconfig: interface addresses.
+- ip route / route: routing table.
+- RARP is obsolete; “command not found” is expected on modern Ubuntu.

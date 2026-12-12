@@ -1,0 +1,62 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 9: FTP SERVER AND CLIENT
+Use only on your own lab machine/network. FTP sends credentials/data in plain text; use SFTP/SSH for real transfers.
+
+SERVER SETUP (Ubuntu)
+    sudo apt update
+    sudo apt install -y vsftpd ftp
+    which vsftpd ftp
+Back up and edit config:
+    sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+    sudo nano /etc/vsftpd.conf
+Ensure these lines exist without #:
+    write_enable=YES
+    anonymous_enable=NO
+Save and exit, then:
+    sudo systemctl restart vsftpd
+    sudo systemctl status vsftpd
+    ss -tln | grep ':21'
+Find server IP:
+    ip -4 addr show
+
+CLIENT TEST FILE
+    mkdir -p ~/ftp_lab
+    cd ~/ftp_lab
+    echo "hello from client" > hello.txt
+
+CONNECT (same PC: localhost; second PC: use server IP)
+    ftp
+At the ftp> prompt, enter:
+    open <SERVER_IP>
+Then enter the server's Linux username and password when prompted.
+For a same-machine test, use:
+    open localhost
+
+FTP COMMANDS (at ftp> prompt)
+    pwd
+    ls
+    put hello.txt
+    ls
+    mkdir hello
+    ls
+    rmdir hello
+    get <EXISTING_REMOTE_FILENAME>
+    !ls
+    delete hello.txt
+    ls
+    disconnect
+    bye
+
+NOTES
+- Start ftp from ~/ftp_lab so put finds hello.txt and get saves into this folder.
+- `get` needs a file that already exists on the server; check `ls` first.
+- `lcd <folder>` changes local directory; `cd <folder>` changes remote directory.
+- If upload/create fails with 550 Permission denied, check write_enable=YES and permissions.
+- 220 = server ready; 230 = login successful; 226 = transfer complete; 530 = login failed.
+
+OPTIONAL IMMUTABLE-FILE DEMO (run in normal shell, not ftp>)
+    echo "protect me" > ~/secret.txt
+    sudo chattr +i ~/secret.txt
+    lsattr ~/secret.txt
+    rm ~/secret.txt
+Undo protection:
+    sudo chattr -i ~/secret.txt

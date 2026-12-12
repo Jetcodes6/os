@@ -1,0 +1,96 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 3: STATIC ROUTING
+Use Cisco Packet Tracer. The guide uses 2911 routers (R1, R2, R3), 2960 switches (S1–S3), and six PCs.
+
+TOPOLOGY
+- Place 3 x Router 2911, 3 x Switch 2960, 6 x PC.
+- Rename them R1/R2/R3, S1/S2/S3, PC1–PC6.
+- Router-to-switch and PC-to-switch: Copper Straight-Through.
+- Router-to-router: Copper Cross-Over.
+- Cable:
+  R1 Gi0/0 <-> R2 Gi0/0
+  R2 Gi0/1 <-> R3 Gi0/0
+  R1 Gi0/1 <-> S1 Fa0/1
+  R2 Gi0/2 <-> S2 Fa0/1
+  R3 Gi0/1 <-> S3 Fa0/1
+  PC1/PC2 -> S1 Fa0/2/Fa0/3
+  PC3/PC4 -> S2 Fa0/2/Fa0/3
+  PC5/PC6 -> S3 Fa0/2/Fa0/3
+
+PC ADDRESSING (Desktop > IP Configuration)
+PC1 192.168.1.10 / 255.255.255.0  Gateway 192.168.1.1
+PC2 192.168.1.11 / 255.255.255.0  Gateway 192.168.1.1
+PC3 192.168.2.10 / 255.255.255.0  Gateway 192.168.2.1
+PC4 192.168.2.11 / 255.255.255.0  Gateway 192.168.2.1
+PC5 192.168.3.10 / 255.255.255.0  Gateway 192.168.3.1
+PC6 192.168.3.11 / 255.255.255.0  Gateway 192.168.3.1
+
+ROUTER R1 — paste into R1 CLI
+enable
+configure terminal
+hostname R1
+interface gigabitEthernet 0/0
+ip address 192.168.12.1 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+ip route 192.168.2.0 255.255.255.0 192.168.12.2
+ip route 192.168.3.0 255.255.255.0 192.168.12.2
+ip route 192.168.23.0 255.255.255.252 192.168.12.2
+end
+write memory
+
+ROUTER R2 — paste into R2 CLI
+enable
+configure terminal
+hostname R2
+interface gigabitEthernet 0/0
+ip address 192.168.12.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.23.1 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/2
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+ip route 192.168.1.0 255.255.255.0 192.168.12.1
+ip route 192.168.3.0 255.255.255.0 192.168.23.2
+end
+write memory
+
+ROUTER R3 — paste into R3 CLI
+enable
+configure terminal
+hostname R3
+interface gigabitEthernet 0/0
+ip address 192.168.23.2 255.255.255.252
+no shutdown
+exit
+interface gigabitEthernet 0/1
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+ip route 192.168.1.0 255.255.255.0 192.168.23.1
+ip route 192.168.2.0 255.255.255.0 192.168.23.1
+ip route 192.168.12.0 255.255.255.252 192.168.23.1
+end
+write memory
+
+VERIFY (router CLI)
+show ip interface brief
+show ip route
+show startup-config
+
+VERIFY (PC1 Command Prompt)
+ping 192.168.3.10
+ping 192.168.2.10
+ping 192.168.1.11
+tracert 192.168.3.10
+
+Save Packet Tracer file as routing.pkt.
+A first ping may time out while ARP resolves; run it again.

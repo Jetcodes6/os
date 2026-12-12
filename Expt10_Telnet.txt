@@ -1,0 +1,64 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 10: TELNET
+Use only in a controlled lab. Telnet sends usernames/passwords in plain text; SSH is preferred for real systems.
+
+SERVER SETUP (Ubuntu)
+    sudo apt update
+    sudo apt install -y telnetd telnet
+Check inetd entry:
+    grep telnet /etc/inetd.conf
+Enable Telnet:
+    sudo update-inetd --enable telnet
+Restart/check service:
+    sudo systemctl restart inetutils-inetd
+    sudo systemctl status inetutils-inetd
+Check port:
+    ss -tln | grep ':23'
+    nc -zv localhost 23
+Find server IP:
+    ip -4 addr show
+Create a test account:
+    sudo adduser teluser
+If UFW is enabled:
+    sudo ufw allow 23/tcp
+
+CLIENT
+Same PC:
+    telnet localhost
+Another lab PC:
+    telnet <SERVER_IP>
+Log in using the test username `teluser` and the password set during adduser.
+
+REMOTE SHELL COMMANDS (inside Telnet session)
+    whoami
+    hostname
+    pwd
+    ls
+    ip -4 addr show
+Exit remote session:
+    exit
+
+TELNET CONTROL FUNCTION
+- Press Ctrl+] to reach the `telnet>` prompt.
+- At `telnet>` type:
+    send ayt
+- Expected response: [Yes]
+- Press Enter to return to the session.
+
+OPTIONAL TESTS
+    telnet localhost 2323
+Expected: connection refused if nothing listens on port 2323.
+    telnet example.com 80
+Then type:
+    GET / HTTP/1.0
+Press Enter twice to see the HTTP response.
+
+OPTIONAL PACKET CAPTURE (loopback test)
+    sudo tcpdump -i lo -A port 23
+This can display readable Telnet data, demonstrating why Telnet is insecure.
+
+TROUBLESHOOTING
+If package configuration is incomplete:
+    sudo apt-get install -f
+    sudo dpkg --configure -a
+    sudo apt-get install -y telnetd
+If service is not listening, re-check `grep telnet /etc/inetd.conf`, enable with update-inetd, then restart inetutils-inetd.

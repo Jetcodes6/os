@@ -1,0 +1,74 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 6: SLIDING WINDOW IN NS2
+
+1) INSTALL / FOLDER
+    sudo apt update
+    sudo apt install -y ns2 nam
+    mkdir -p ~/cn_lab/expt6
+    cd ~/cn_lab/expt6
+
+2) CREATE FILE
+    nano expt6_fixed.tcl
+Paste the code below. Save Ctrl+O, Enter; exit Ctrl+X.
+
+----- BEGIN expt6_fixed.tcl -----
+set ns [new Simulator]
+
+# Text trace and NAM animation
+set tf [open out.tr w]
+$ns trace-all $tf
+set nf [open out.nam w]
+$ns namtrace-all $nf
+
+proc finish {} {
+    global ns nf tf
+    $ns flush-trace
+    close $nf
+    close $tf
+    exec nam out.nam &
+    exit 0
+}
+
+# Two nodes and one link
+set node1 [$ns node]
+set node2 [$ns node]
+$ns duplex-link $node1 $node2 1Mb 10ms DropTail
+$ns duplex-link-op $node1 $node2 orient right
+
+# Experiment parameters
+set window_size 4
+set num_packets 10
+set packet_size 500
+
+# TCP sender
+set tcp [new Agent/TCP]
+$tcp set window_ $window_size
+$tcp set packetSize_ $packet_size
+$ns attach-agent $node1 $tcp
+
+# TCP receiver
+set sink [new Agent/TCPSink]
+$ns attach-agent $node2 $sink
+$ns connect $tcp $sink
+
+# FTP application generates a finite number of packets
+set ftp [new Application/FTP]
+$ftp attach-agent $tcp
+$ns at 0.5 "$ftp produce $num_packets"
+$ns at 3.0 "finish"
+
+$ns run
+----- END expt6_fixed.tcl -----
+
+3) RUN
+    ns expt6_fixed.tcl
+NAM opens. Press Play and observe data packets and returning ACKs.
+
+4) VERIFY TRACE
+    ls -l out.tr out.nam
+    awk '$1=="+" && $5=="tcp" && $3==0 {print "send seq",$11,"t="$2}' out.tr
+    awk '$1=="r" && $5=="ack" {print "ack seq",$11,"t="$2}' out.tr
+    awk '$1=="d"' out.tr | wc -l
+
+5) COMPARE WINDOW SIZES
+Edit `set window_size 4` to 2 or 8, save, rerun. The sender's congestion window may also limit the effective window.
+The provided experiment uses NS2 TCP with a window limit; it is not a pure Go-Back-N implementation.

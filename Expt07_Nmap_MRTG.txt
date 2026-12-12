@@ -1,0 +1,72 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 7: NMAP AND MRTG
+IMPORTANT: scan only your own lab network or systems you have permission to test.
+Replace 192.168.1.0/24 and 192.168.1.1 with your actual lab subnet and target.
+
+A) INSTALL AND NMAP
+    sudo apt update
+    sudo apt install -y nmap mrtg snmpd snmp apache2
+    nmap --version
+    which mrtg cfgmaker indexmaker snmpd
+    ip -4 addr show
+
+NMAP EXAMPLES (replace target/subnet)
+    sudo nmap -sn 192.168.1.0/24
+    nmap -p 1-65535 192.168.1.1
+    nmap -sV 192.168.1.1
+    sudo nmap -O 192.168.1.1
+    nmap -oX scan_results.xml 192.168.1.0/24
+    ls -l scan_results.xml
+    head -5 scan_results.xml
+    sudo nmap --traceroute 8.8.8.8
+    nmap -Pn 192.168.1.1
+
+B) CONFIGURE LOCAL SNMP FOR MRTG
+Back up config:
+    sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.bak
+Open it:
+    sudo nano /etc/snmp/snmpd.conf
+Replace file contents with these two lines:
+    agentaddress udp:127.0.0.1:161
+    rocommunity public 127.0.0.1
+Save and exit. Then:
+    sudo systemctl restart snmpd
+    sudo systemctl status snmpd
+    snmpwalk -v2c -c public localhost 1.3.6.1.2.1.1.1
+
+C) GENERATE MRTG CONFIG AND GRAPHS
+    sudo mkdir -p /var/www/html/mrtg
+    sudo cfgmaker --global "WorkDir: /var/www/html/mrtg" --global "Options[_]: growright,bits" --output /etc/mrtg.cfg public@localhost
+    grep Target /etc/mrtg.cfg
+    snmpwalk -v2c -c public localhost 1.3.6.1.2.1.2.2.1.2
+
+If `grep Target` returns no interface targets, identify the interface index from the snmpwalk output and add a target manually:
+    sudo nano /etc/mrtg.cfg
+Add (replace final index 1 with your interface index):
+    WorkDir: /var/www/html/mrtg
+    Options[_]: growright,bits
+    Target[eth]: 1.3.6.1.2.1.2.2.1.10.1&1.3.6.1.2.1.2.2.1.16.1:public@localhost
+    MaxBytes[eth]: 125000000
+    Title[eth]: Traffic Analysis
+    PageTop[eth]: <h1>Traffic Analysis</h1>
+
+Run MRTG three times:
+    sudo env LANG=C mrtg /etc/mrtg.cfg
+    sudo env LANG=C mrtg /etc/mrtg.cfg
+    sudo env LANG=C mrtg /etc/mrtg.cfg
+
+Generate some traffic:
+    ping -c 50 8.8.8.8
+    wget -O /dev/null http://example.com
+
+Create index and start web server:
+    sudo sh -c 'indexmaker /etc/mrtg.cfg > /var/www/html/mrtg/index.html'
+    ls /var/www/html/mrtg
+    sudo systemctl start apache2
+
+Open in browser:
+    http://localhost/mrtg/
+
+NOTES
+- Nmap: open = service listening; closed = reachable but no service; filtered = probe blocked.
+- MRTG reads interface counters through SNMP and graphs traffic over time.
+- First MRTG run may show warnings; subsequent runs normally create/update logs and graphs.

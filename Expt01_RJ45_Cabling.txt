@@ -1,0 +1,24 @@
+COMPUTER NETWORKS LAB — EXPERIMENT 1: RJ45 / CAT6 CABLING
+This is a hardware experiment; no program is required.
+
+STEPS
+1. Cut CAT6 cable to the required length.
+2. Strip about 1–1.5 inches of the outer jacket without damaging inner wires.
+3. Untwist the four pairs and remove the plastic spine.
+4. Arrange wires in T568B order (pin 1 to pin 8):
+   White/Orange, Orange, White/Green, Blue,
+   White/Blue, Green, White/Brown, Brown.
+5. Trim evenly, insert fully into RJ45 plug (jacket must enter plug).
+6. Check colour order and crimp.
+7. Repeat with T568B on the other end for a straight-through cable.
+8. Test with LAN cable tester; LEDs should show 1-1 through 8-8.
+
+OPTIONAL LINUX CHECK
+Run after connecting two PCs and assigning IP addresses:
+    ip link show
+    ping <OTHER_PC_IP>
+
+NOTES
+- T568B on both ends = straight-through.
+- T568A on one end and T568B on the other = crossover.
+- Tester skipped LED = open; two LEDs together = short; wrong order = miswired.
